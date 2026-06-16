@@ -1,0 +1,48 @@
+body
+{
+    background-image: url(smiley.gif);
+    background-repeat:no-repeat;
+    background-position: bottom;
+    background-size: 400px;
+    
+}
+
+
+.g1
+{
+    text-align: center;
+    color: rgb(28, 113, 214);
+    text-decoration: line-through;
+}
+#g2
+{
+    text-decoration: none;
+}
+#p1
+{
+    background-color: aqua;
+    width: 100px;
+    font-family:"Foldit", sans-serif;
+   color: darkgreen;
+}
+#p2
+{
+   color: #ecff33;
+}
+#s1
+{
+    font-size: 40px;
+    font-style: italic;
+    font-family: "Sofia", cursive;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+#s2
+{
+    background-color: yellow;
+    text-shadow: 1px 1px 0px green;
+}
+#p
+{
+    text-align: center;
+}

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Anand College</title>
+    
+    <!-- External Scripts -->
+    <script src="/javascript/cyberoamAjax.js"></script>
+    <script src="/javascript/validation/httpclient.js?ver=52340"></script>
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'InterRegular', 'Segoe UI', sans-serif;
+            color: #5c5c5c;
+            background-color: #FFFFFF;
+            margin: 0;
+            padding: 10vh 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container & Layout */
+        .container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        /* Panel Styles */
+        .panel {
+            background-color: #fff;
+            border-radius: 0.3em;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .panel-heading {
+            padding: 1.5em 1em;
+            background-color: #FFFFFF;
+        }
+
+        .panel-body {
+            padding: 1.8em;
+            border: 1px solid #d7dbdd;
+            border-top: none;
+            border-radius: 0 0 0.3em 0.3em;
+        }
+
+        /* Logo Styles */
+        #logo {
+            margin: 0 auto;
+            width: 90%;
+            height: 80px;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-image: url('images/customizeimages/uploadedwebclientlogo.jpg');
+        }
+        
+        #logo.customlogo {
+            background-image: url('images/customizeimages/uploadedwebclientlogo.jpg');
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 1.2em;
+            color: #336699;
+            font-family: 'InterLight', sans-serif;
+            margin-bottom: 1em;
+        }
+
+        a {
+            text-decoration: none;
+            color: #1987cb;
+            font-size: 1em;
+        }
+
+        a:hover {
+            color: #878b97;
+            text-decoration: none;
+        }
+
+        a:focus {
+            outline: none;
+        }
+
+        /* Form Elements */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 1em 0;
+            border: 1px solid #d7dbdd;
+            border-radius: 0.5em;
+            font-size: 0.95em;
+            color: #5c5c5c;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2e8cdc;
+        }
+
+        /* Placeholder Styling */
+        ::-webkit-input-placeholder {
+            color: #d7dbdd;
+        }
+        :-ms-input-placeholder {
+            color: #d7dbdd;
+        }
+        ::-moz-placeholder {
+            color: #d7dbdd;
+            opacity: 1;
+        }
+
+        /* Buttons */
+        .button {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #fff;
+            background-color: #44ac33;
+            border: none;
+            border-radius: 0.3em;
+            cursor: pointer;
+            margin-bottom: 1em;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #55bd42;
+        }
+
+        .button-outline {
+            background-color: transparent;
+            color: #1987CB;
+            border: 1px solid #1987CB;
+        }
+
+        .button-outline:hover {
+            background-color: rgba(25, 135, 203, 0.1);
+        }
+
+        /* Links List */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 0.8em;
+            font-size: 0.85em;
+        }
+
+        /* Status Message */
+        .statusmessagerow {
+            margin: 1em auto;
+            width: 90%;
+            min-height: 2.5em;
+        }
+
+        #statusmessage {
+            font-size: 0.85em;
+            color: #e76644;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Error Shake Animation */
+        .shake {
+            -webkit-animation: shake 0.5s 1;
+            -moz-animation: shake 0.5s 1;
+        }
+
+        @-webkit-keyframes shake {
+            0% { -webkit-transform: translate(2px, 1px) rotate(0deg); }
+            10% { -webkit-transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { -webkit-transform: translate(-3px, 0px) rotate(1deg); }
+            30% { -webkit-transform: translate(0px, 2px) rotate(0deg); }
+            40% { -webkit-transform: translate(1px, -1px) rotate(1deg); }
+            50% { -webkit-transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { -webkit-transform: translate(-3px, 1px) rotate(0deg); }
+            70% { -webkit-transform: translate(2px, 1px) rotate(-1deg); }
+            80% { -webkit-transform: translate(-1px, -1px) rotate(1deg); }
+            90% { -webkit-transform: translate(2px, 2px) rotate(0deg); }
+            100% { -webkit-transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        /* Mobile Responsive */
+        @media only screen and (max-width: 640px) {
+            body {
+                font-size: 4vw;
+            }
+            .container {
+                max-width: 90%;
+            }
+        }
+    </style>
+
+    <!-- Configuration Variables -->
+    <script>
+        var title = 'Welcome to Anand College';
+        var redirectTo = '';
+        var displayWebpage = '1';
+        var redirectRequestedUrl = 'true';
+        var preserveCaptivePortal = 'Y';
+        var keepaliverequest = 'N';
+        var userportalport = 4443;
+        var loginType = '0';
+        var myAccountLink = '1';
+        var guestUserRes = '0';
+        var usernameCaption = 'Username';
+        var passwordCaption = 'Password';
+        var myaccountCaption = 'Click here for User My Account';
+        var registerCaption = 'Click here to get a username to access the Internet';
+        var loginBtnCaption = 'Login';
+        var logoutBtnCaption = 'Logout';
+        var signingIn = 'Signing you in...';
+        var enterUsername = 'Please enter your username.';
+        var enterPassword = 'Please enter your password.';
+        var doNotClosePage = 'Do not close this page';
+        var willBeSignedOut = 'If you do, you will be signed out';
+        var ssoSignedOut = 'After you finish surfing, click Sign out.';
+        var ssoCaption = 'Single sign-on';
+        var credentialLoginBtnCaption = 'Credential Login';
+        var enablefullcustomization = '0';
+    </script>
+</head>
+
+<body onload="setup()">
+    <div class="container">
+        <div class="center">
+            <div class="panel">
+                <!-- Panel Heading / Logo -->
+                <div id="panelheading" class="panel-heading text-center">
+                    <div id="logo" class="customlogo"></div>
+                </div>
+
+                <!-- Panel Body -->
+                <div class="panel-body">
+                    <h1 id="signin-caption" style="word-break:break-word;"></h1>
+                    
+                    <!-- Credential Login Form -->
+                    <div id="credential-login-div">
+                        <div id="authentication">
+                            <div id="credentials" class="loggedout">
+                                <input 
+                                    name="username" 
+                                    type="text" 
+                                    id="username" 
+                                    size="30" 
+                                    maxlength="60" 
+                                    placeholder="Username"
+                                >
+                                <input 
+                                    name="password" 
+                                    type="password" 
+                                    id="password" 
+                                    size="30" 
+                                    autocomplete="off" 
+                                    maxlength="60"
+                                    placeholder="Password"
+                                >
+                            </div>
+                            
+                            <!-- Logged In Message (Hidden by default) -->
+                            <div id="loggedin-message" class="loggedout">
+                                <div id="loggedin-view" style="display:none;">
+                                    <p class="message" style="color:#565656;">
+                                        <strong><span id="donotclosepage"></span></strong>
+                                        <br>
+                                        <span id="willbesignedout"></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="request-url" style="display:none;"></div>
+
+                        <!-- Login Button -->
+                        <div class="buttonrow">
+                            <button id="loginbutton" class="button" onclick="submitRequest()">
+                                Login
+                            </button>
+                        </div>
+
+                        <!-- SSO Link -->
+                        <ul>
+                            <li id="ssolink">
+                                <a id="ssocaption" style="color:#565656;" href="javascript:ssoLogin()">
+                                    Single sign-on
+                                </a>
+                            </li>
+                        </ul>
+
+                        <!-- Status Message -->
+                        <div class="statusmessagerow">
+                            <div id="statusmessage"></div>
+                        </div>
+
+                        <!-- Footer Links -->
+                        <ul>
+                            <li id="userportallink">
+                                <a id="myaccountcaption" style="color:#565656;" href="#">
+                                    Click here for User My Account
+                                </a>
+                            </li>
+                            <li id="registerlink" style="display:none;">
+                                <a id="registercaption" style="color:#565656;" href="#">
+                                    Click here to get a username
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Scripts -->
+    <script>
+        // Initialize labels from config
+        document.getElementById('username').placeholder = usernameCaption;
+        document.getElementById('password').placeholder = passwordCaption;
+        document.getElementById('loginbutton').innerHTML = loginBtnCaption;
+        document.getElementById('signin-caption').innerHTML = title;
+        document.getElementById('ssocaption').innerHTML = ssoCaption;
+        document.getElementById('myaccountcaption').innerHTML = myaccountCaption;
+    </script>
+</body>
+</html>

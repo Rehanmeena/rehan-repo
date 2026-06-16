@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> HTML Element Inspector</title>
+</head>
+<body>
+
+    <h1>Understanding HTML Concepts</h1>
+    <p>This page explains the fundamental building blocks of HTML: Elements, Tags, and Attributes.</p>
+
+    <h2>1. HTML Tags</h2>
+    <p>Tags are labels used to mark the start and end of an HTML element. They are enclosed in angle brackets like [ and ].</p>
+
+    <h3>Paired Tags (Opening and Closing)</h3>
+    <p>Most HTML tags come in pairs. They wrap around content to apply meaning.</p>
+    <ul>
+        <li><strong>[p]...[/p]</strong> - Defines a paragraph.</li>
+        <li><strong>[h1]...[/h1]</strong> - Defines a heading level 1.</li>
+        <li><strong>[strong]...[/strong]</strong> - Makes text bold.</li>
+        <li><strong>[em]...[/em]</strong> - Emphasizes text (italics).</li>
+    </ul>
+
+    <h3>Self-Closing Tags (Empty Tags)</h3>
+    <p>Some tags do not enclose content and do not need a separate closing tag.</p>
+    <ul>
+        <li><strong>[br]</strong> - Inserts a single line break.</li>
+        <li><strong>[hr]</strong> - Inserts a horizontal rule line.</li>
+        <li><strong>[img]</strong> - Embeds an image.</li>
+        <li><strong>[input]</strong> - Creates an input field.</li>
+    </ul>
+
+    <h2>2. HTML Elements</h2>
+    <p>An element is the complete individual component. It consists of the start tag, the content, and the end tag.</p>
+    
+    <h3>Example of an Element:</h3>
+    <p><strong>[p]Hello World![/p]</strong></p>
+    
+    <h3>Explanation:</h3>
+    <ul>
+        <li><strong>[p]</strong> is the opening tag.</li>
+        <li><strong>Hello World!</strong> is the content.</li>
+        <li><strong>[/p]</strong> is the closing tag.</li>
+    </ul>
+
+    <h2>3. HTML Attributes</h2>
+    <p>Attributes provide additional information about an element. They are always specified inside the opening tag and usually come in name="value" pairs.</p>
+
+    <h3>Examples with Different Value Types:</h3>
+
+    <h4>A. Text Value</h4>
+    <p>The alt attribute holds descriptive text for an image if it fails to load.</p>
+    <p>Code : [img src="logo.png" alt="Company Logo"]</p>
+
+    <h4>B. URL Value</h4>
+    <p>The href attribute specifies the web address link destination.</p>
+    <p>Code : [a href="https://example.com"]Visit Example[/a]</p>
+
+    <h4>C. Number Value</h4>
+    <p>The width and height attributes specify pixel dimensions for media elements.</p>
+    <p>Code : [img src="photo.jpg" width="300" height="200" alt="Photo"]</p>
+
+    <h4>D. Boolean Value</h4>
+    <p>Boolean attributes do not require a value. Their presence alone makes them true.</p>
+    <p>Code : [input type="text" disabled]</p>
+
+    <h4>E. Choice / Predefined Text Value</h4>
+    <p>The type attribute restricts the input to specific browser-defined options.</p>
+    <p>Code : [input type="password"]</p>
+
+</body>
+</html>
